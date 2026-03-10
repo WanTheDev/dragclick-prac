@@ -1,10 +1,11 @@
 if dg_clicks > 2 {
-	var dg_max = dg_range[1], spacing = room_width / (dg_clicks-2);
+	var dg_min = dg_range[0], dg_max = dg_range[1], spacing = room_width / (dg_clicks-2);
 	var last_x=-999, last_y=0;
 	draw_set_color(graph_clr)
 	for(var i = 0; i < dg_clicks-1; i++) {
 		var cur_x = spacing * i
-		var cur_y = room_height - dg_arr[i] / dg_max * room_height
+		var _y = (dg_arr[i]-dg_min) / (dg_max-dg_min)
+		var cur_y = room_height - _y * room_height
 		draw_circle(cur_x, cur_y, 2, false)
 		draw_line(cur_x, cur_y, last_x, last_y)
 		last_x = cur_x

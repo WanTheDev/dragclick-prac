@@ -19,6 +19,8 @@ drag_x = 0
 drag_y = 0
 dragging = false
 
+scale_time = 0
+
 draw_set_font(fFont)
 text_clr = make_colour_rgb(220, 220, 220)
 graph_clr = make_colour_rgb(120, 120, 120)

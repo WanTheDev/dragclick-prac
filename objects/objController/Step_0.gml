@@ -45,3 +45,11 @@ if keyboard_check_pressed(vk_enter) {
 if keyboard_check_pressed(vk_escape) {
 	game_end()	
 }
+
+var scale_window = keyboard_check(ord("Z")) - keyboard_check(ord("X"))
+if scale_window != 0 && current_time > scale_time + 5 {
+	scale_time = current_time
+	var scaling_fac = 0.99
+	var window_h = max(100, window_get_height() + min(1, window_get_height() * scaling_fac) * scale_window)
+	window_set_size(window_h * 3, window_h)	
+}
